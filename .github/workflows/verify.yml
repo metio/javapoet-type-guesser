@@ -13,6 +13,10 @@ permissions:
 jobs:
   maven:
     name: Maven
+    # The full build runs once per change, in the merge group: on a pull
+    # request this job is skipped, which Verify counts as passed, because the
+    # change already passed the full local gate before it was pushed.
+    if: github.event_name == 'merge_group'
     uses: metio/ci/.github/workflows/maven.yml@ca68d4ecc3737498d4c1dba01bc18d92ecf5f627 # 2026.12.6061309
   github-actions:
     name: github-actions
